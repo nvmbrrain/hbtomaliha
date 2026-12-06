@@ -98,6 +98,31 @@ h1{font-family:"Fraunces",Georgia,serif;font-weight:800;margin:0;
   animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(115vh) rotate(360deg);opacity:.9}}
 
+/* birthday cake popup */
+.cakeov{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;padding:20px;text-align:center;background:#1b0d3acc;opacity:0;transition:opacity .5s}
+.cakeov[hidden]{display:none}
+.cakeov.in{opacity:1}
+.cakeov.out{opacity:0;transition:opacity .6s}
+.cakeov h2{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:800;color:var(--gold2);
+  font-size:clamp(24px,6vw,38px);text-shadow:0 2px 0 #0006}
+.cakeov p{margin:0;color:#fff;font-weight:700;font-size:18px}
+.cakebtn{background:none;border:0;padding:0;cursor:pointer;width:min(330px,80vw);
+  animation:cakebob 1.8s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.cakebtn svg{display:block;width:100%;overflow:visible}
+.cakebtn:focus-visible{outline:3px solid var(--teal);outline-offset:8px;border-radius:12px}
+.cakebtn:disabled{cursor:default;animation:none}
+@keyframes cakebob{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .45s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scale(1,1) rotate(-4deg)}to{transform:scale(.88,1.12) rotate(4deg)}}
+.half{transform-box:fill-box;transition:transform .6s cubic-bezier(.3,1.4,.5,1) .55s}
+.hl{transform-origin:100% 100%}.hr{transform-origin:0% 100%}
+.cut .hl{transform:translateX(-28px) rotate(-7deg)}
+.cut .hr{transform:translateX(28px) rotate(7deg)}
+.knife{opacity:0}
+.cut .knife{animation:knife .9s ease-in forwards}
+@keyframes knife{0%{opacity:0;transform:translateY(-110px)}25%{opacity:1}65%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}
+
 /* floating music button */
 .music{
   position:fixed;right:18px;bottom:18px;z-index:20;display:flex;align-items:center;gap:10px;
@@ -106,6 +131,7 @@ h1{font-family:"Fraunces",Georgia,serif;font-weight:800;margin:0;
   background:linear-gradient(135deg,var(--gold2),var(--gold));
   box-shadow:0 0 0 3px var(--paper),0 8px 22px #0007;
   animation:bob 2.2s ease-in-out infinite;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
 .music .ico{font-size:26px;line-height:1}
 .music:hover{transform:scale(1.06)}
@@ -178,6 +204,35 @@ h1{font-family:"Fraunces",Georgia,serif;font-weight:800;margin:0;
   <p class="hint" id="hint">Happy Birthday, Maliha! Press the gold seal. 🐱</p>
 </main>
 
+<div class="cakeov" id="cakeov" hidden>
+  <h2>Happy Birthday, Maliha!</h2>
+  <button class="cakebtn" id="cakebtn" type="button" aria-label="Cut the birthday cake">
+    <svg viewBox="0 0 200 170" aria-hidden="true">
+      <defs>
+        <g id="half">
+          <path d="M24 78 H100 V145 H34 Q24 145 24 135 Z" fill="#f08fb3"/>
+          <rect x="24" y="136" width="76" height="9" fill="#c9962b"/>
+          <path d="M22 80 Q22 66 36 66 H100 V92 Q94 92 94 101 Q94 107 88 107 Q82 107 82 97 Q82 92 76 92 Q70 92 70 103 Q70 109 63 109 Q57 109 57 99 Q57 92 50 92 Q43 92 43 101 Q43 106 37 106 Q31 106 31 97 Q31 92 22 92 Z" fill="#fff7fb"/>
+          <circle cx="84" cy="64" r="6" fill="#d8372b"/>
+          <rect x="56" y="38" width="9" height="30" rx="2" fill="#2fa39b"/>
+          <rect x="56" y="48" width="9" height="4" fill="#fff7fb"/><rect x="56" y="58" width="9" height="4" fill="#fff7fb"/>
+          <ellipse class="flame" cx="60.5" cy="31" rx="5" ry="9" fill="#f1d47a"/>
+          <ellipse class="flame" cx="60.5" cy="33" rx="2.4" ry="5" fill="#f08fb3"/>
+          <text x="52" y="128" font-size="14">🐾</text>
+        </g>
+      </defs>
+      <ellipse cx="100" cy="150" rx="92" ry="13" fill="#e8d9ff"/>
+      <g class="half hl"><use href="#half"/></g>
+      <g class="half hr"><use href="#half" transform="translate(200 0) scale(-1 1)"/></g>
+      <g class="knife">
+        <rect x="93" y="-26" width="14" height="30" rx="5" fill="#2b1b4a"/>
+        <polygon points="96,4 104,4 104,148 100,158 96,148" fill="#e8e8f0" stroke="#9a9ab0" stroke-width="1"/>
+      </g>
+    </svg>
+  </button>
+  <p id="cakemsg">Press the cake to cut it 🎂</p>
+</div>
+
 <audio id="song" src="song.mp3" loop preload="auto"></audio>
 <button class="music" id="music" type="button" aria-label="Play birthday song">
   <span class="ico" id="musicIco">🎵</span><span class="lbl" id="musicLbl">Play song</span>
@@ -193,13 +248,57 @@ h1{font-family:"Fraunces",Georgia,serif;font-weight:800;margin:0;
     lbl.textContent=on?'Pause song':'Play song';
     mb.setAttribute('aria-label',on?'Pause birthday song':'Play birthday song');
   }
+  var loading=false;
+  function setLoading(on){
+    loading=on;
+    if(on){ico.textContent='⏳';lbl.textContent='Loading...';}
+  }
   mb.addEventListener('click',function(){
+    if(loading)return; /* ignore taps while the song is still loading */
     if(song.paused){
+      setLoading(true);
       var p=song.play();
-      if(p&&p.catch)p.catch(function(){lbl.textContent='song.mp3 not found';});
+      if(p&&p.catch)p.catch(function(){
+        loading=false;setState(false);lbl.textContent='Tap to retry';
+      });
     }else{song.pause();}
   });
-  song.addEventListener('play',function(){setState(true)});
+  song.addEventListener('error',function(){loading=false;setState(false);lbl.textContent='song.mp3 not found';});
+  var cakeOv=document.getElementById('cakeov'),cakeBtn=document.getElementById('cakebtn'),
+      cakeMsg=document.getElementById('cakemsg'),cakeShown=false,cakeCut=false;
+  function showCake(){
+    if(cakeShown)return;
+    cakeShown=true;
+    cakeOv.hidden=false;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){cakeOv.classList.add('in')})});
+  }
+  cakeBtn.addEventListener('click',function(){
+    if(cakeCut)return;
+    cakeCut=true;
+    cakeBtn.disabled=true;
+    cakeOv.classList.add('cut');
+    cakeMsg.textContent='Yum! Happy Birthday! 🍰';
+    var h=document.getElementById('hint');
+    if(h)h.textContent='The cake has been cut. Enjoy the song, Maliha! 🎶';
+    var reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reduceMotion){
+      var ic=["🎂","🍰","🐱","🎉","💜","⭐"];
+      for(var i=0;i<28;i++){
+        var e=document.createElement('span');
+        e.className='rain';
+        e.style.zIndex=30;
+        e.textContent=ic[Math.floor(Math.random()*ic.length)];
+        e.style.left=Math.random()*100+'vw';
+        e.style.animationDuration=(2+Math.random()*2.5)+'s';
+        e.style.animationDelay=(1.1+Math.random()*.6)+'s';
+        document.body.appendChild(e);
+        setTimeout(function(el){el.remove()},6500,e);
+      }
+    }
+    setTimeout(function(){cakeOv.classList.remove('in');cakeOv.classList.add('out')},2100);
+    setTimeout(function(){cakeOv.hidden=true},2800);
+  });
+  song.addEventListener('playing',function(){loading=false;setState(true);showCake()});
   song.addEventListener('pause',function(){setState(false)});
 
   var seal=document.getElementById('seal'),hint=document.getElementById('hint');
