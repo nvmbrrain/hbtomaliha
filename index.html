@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Official Cat Award for Maliha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,600&family=Nunito:wght@500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#2a1650; --night2:#432178; --paper:#fff7fb; --ink:#2b1b4a;
+  --gold:#c9962b; --gold2:#f1d47a; --pink:#f08fb3; --teal:#2fa39b;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  min-height:100vh; padding:28px 14px 48px; color:var(--ink);
+  font-family:"Nunito",system-ui,sans-serif;
+  background:
+    radial-gradient(circle at 20% 10%,var(--night2),transparent 55%),
+    radial-gradient(circle at 85% 90%,#5b2a8f,transparent 50%),
+    var(--night);
+  overflow-x:hidden;
+}
+.stars{position:fixed;inset:0;pointer-events:none;
+  background-image:radial-gradient(2px 2px at 20px 30px,#fff8,transparent),
+  radial-gradient(1.5px 1.5px at 90px 120px,#fff9,transparent),
+  radial-gradient(2px 2px at 160px 60px,var(--gold2),transparent),
+  radial-gradient(1.5px 1.5px at 230px 160px,#fff8,transparent);
+  background-size:260px 200px; opacity:.7}
+
+.wrap{position:relative;max-width:760px;margin:0 auto}
+
+/* the cat */
+.cat{display:block;width:210px;margin:0 auto -34px;position:relative;z-index:2;overflow:visible}
+.tail{transform-origin:150px 150px;animation:wag 2.4s ease-in-out infinite}
+@keyframes wag{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+.blink{transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+
+/* certificate */
+.cert{
+  position:relative; background:var(--paper); padding:18px; border-radius:6px;
+  box-shadow:0 18px 50px #0008;
+  background-image:
+    radial-gradient(circle,#f08fb322 2px,transparent 2.5px);
+  background-size:26px 26px;
+}
+.frame{
+  border:3px solid var(--gold); outline:1px solid var(--gold); outline-offset:-10px;
+  padding:48px 34px 34px; text-align:center; position:relative;
+  background:linear-gradient(var(--paper),#fff0f7);
+}
+.frame::before,.frame::after{content:"🐾";position:absolute;font-size:26px;opacity:.85}
+.frame::before{top:12px;left:16px;transform:rotate(-20deg)}
+.frame::after{top:12px;right:16px;transform:rotate(20deg) scaleX(-1)}
+
+h1{font-family:"Fraunces",Georgia,serif;font-weight:800;margin:0;
+  font-size:clamp(30px,7.2vw,54px);line-height:1.05;color:var(--night)}
+.sub{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;
+  color:var(--teal);font-size:clamp(16px,3.6vw,22px);margin:10px 0 0}
+.presented{margin:26px 0 4px;font-weight:700;color:#7a5f9e}
+.name{font-family:"Caveat",cursive;font-weight:600;color:var(--pink);
+  font-size:clamp(64px,17vw,120px);line-height:1;margin:0;
+  text-shadow:2px 2px 0 var(--gold2)}
+.rule{height:2px;width:70%;margin:12px auto 20px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.cite{max-width:520px;margin:0 auto 20px;font-size:17px;line-height:1.55}
+
+.honours{list-style:none;padding:0;margin:0 auto 26px;max-width:520px;text-align:left}
+.honours li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;
+  border-bottom:1px dashed #c9962b66;font-weight:500;line-height:1.4}
+.honours li:last-child{border:0}
+.honours span{font-size:22px;flex:none}
+
+.foot{display:flex;justify-content:space-around;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-top:8px}
+.sig{min-width:150px}
+.sig b{display:block;font-family:"Caveat",cursive;font-size:30px;color:var(--night);
+  border-bottom:2px solid var(--ink);padding:0 10px}
+.sig small{display:block;margin-top:4px;color:#7a5f9e;font-weight:700}
+
+/* seal */
+.seal{
+  width:118px;height:118px;border:0;border-radius:50%;cursor:pointer;flex:none;
+  background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold) 70%);
+  box-shadow:0 0 0 4px var(--paper),0 0 0 7px var(--gold),0 6px 14px #0004;
+  font-family:"Fraunces",serif;font-weight:800;color:var(--night);font-size:12px;line-height:1.15;
+  display:grid;place-items:center;padding:8px;transition:transform .15s;
+}
+.seal:hover{transform:rotate(-8deg) scale(1.05)}
+.seal:active{transform:scale(.92)}
+.seal:focus-visible{outline:3px solid var(--teal);outline-offset:6px}
+.seal .paw{font-size:34px;display:block}
+
+.hint{text-align:center;color:#e8d9ff;margin-top:22px;font-weight:700;min-height:1.6em}
+
+.rain{position:fixed;top:-40px;font-size:28px;pointer-events:none;z-index:9;
+  animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg);opacity:.9}}
+
+@media (max-width:520px){.frame{padding:44px 18px 26px}.cat{width:170px;margin-bottom:-28px}}
+@media (prefers-reduced-motion:reduce){.tail,.blink{animation:none}.seal{transition:none}}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<main class="wrap">
+
+  <svg class="cat" viewBox="0 0 200 190" role="img" aria-label="A smiling cat peeking over the certificate">
+    <g class="tail"><path d="M150 150 C195 140 200 95 175 80" fill="none" stroke="#3b2a5c" stroke-width="16" stroke-linecap="round"/>
+      <path d="M176 82 C172 78 170 76 169 72" fill="none" stroke="#f08fb3" stroke-width="16" stroke-linecap="round" opacity="0"/></g>
+    <ellipse cx="100" cy="160" rx="62" ry="40" fill="#3b2a5c"/>
+    <polygon points="45,70 52,15 90,45" fill="#3b2a5c"/><polygon points="155,70 148,15 110,45" fill="#3b2a5c"/>
+    <polygon points="54,60 57,31 78,47" fill="#f08fb3"/><polygon points="146,60 143,31 122,47" fill="#f08fb3"/>
+    <ellipse cx="100" cy="85" rx="60" ry="52" fill="#3b2a5c"/>
+    <ellipse cx="100" cy="105" rx="30" ry="22" fill="#fff7fb"/>
+    <g class="blink"><ellipse cx="76" cy="82" rx="10" ry="12" fill="#f1d47a"/><ellipse cx="124" cy="82" rx="10" ry="12" fill="#f1d47a"/>
+      <ellipse cx="76" cy="83" rx="4" ry="9" fill="#2a1650"/><ellipse cx="124" cy="83" rx="4" ry="9" fill="#2a1650"/>
+      <circle cx="79" cy="77" r="2.5" fill="#fff"/><circle cx="127" cy="77" r="2.5" fill="#fff"/></g>
+    <polygon points="94,98 106,98 100,106" fill="#f08fb3"/>
+    <path d="M100 106 Q92 116 84 110 M100 106 Q108 116 116 110" fill="none" stroke="#2b1b4a" stroke-width="2.5" stroke-linecap="round"/>
+    <g stroke="#fff7fb" stroke-width="2" stroke-linecap="round" opacity=".85">
+      <path d="M62 100 L28 94 M62 106 L28 110"/><path d="M138 100 L172 94 M138 106 L172 110"/></g>
+    <!-- party hat -->
+    <polygon points="100,-8 84,36 116,36" fill="#2fa39b" transform="rotate(12 100 36)"/>
+    <circle cx="106" cy="-6" r="6" fill="#f1d47a" transform="rotate(12 100 36)"/>
+    <!-- paws on certificate edge -->
+    <ellipse cx="62" cy="186" rx="15" ry="9" fill="#fff7fb"/><ellipse cx="138" cy="186" rx="15" ry="9" fill="#fff7fb"/>
+  </svg>
+
+  <section class="cert">
+    <div class="frame">
+      <h1>Certificate of Extraordinary Purrfection</h1>
+      <p class="sub">issued by the Supreme Council of Cats</p>
+
+      <p class="presented">This very official paper is proudly presented to</p>
+      <p class="name">Maliha</p>
+      <div class="rule"></div>
+
+      <p class="cite">On the occasion of her birthday, the Council has reviewed the evidence and found her to be, beyond any reasonable meow:</p>
+
+      <ul class="honours">
+        <li><span>😸</span>Officially Cat-Approved, with zero scratches and several head-bonks</li>
+        <li><span>🍰</span>Entitled to one (1) extra slice of cake, no questions asked</li>
+        <li><span>🛋️</span>Granted full rights to the warmest spot in any room</li>
+        <li><span>✨</span>Certified to have at least nine lives' worth of good vibes</li>
+      </ul>
+
+      <div class="foot">
+        <div class="sig"><b>Sir Fluffington</b><small>Head Cat</small></div>
+        <button class="seal" id="seal" type="button" aria-label="Press the paw seal">
+          <span><span class="paw">🐾</span>Approved<br>by cats</span>
+        </button>
+        <div class="sig"><b>Professor Whiskers</b><small>Chief of Naps</small></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="hint" id="hint">Happy Birthday, Maliha! Press the gold seal. 🐱</p>
+</main>
+
+<script>
+(function(){
+  var seal=document.getElementById('seal'),hint=document.getElementById('hint');
+  var lines=["Meow! Seal of approval stamped. 🐱","Purrrrr... The Council is very pleased. 😻","Wishing you the happiest birthday ever, Maliha! 🎂","Treats for everyone! 🐟","You are officially the cat's meow. 💜"];
+  var n=0;
+  var icons=["🐾","🐱","🐟","💜","⭐","🎂"];
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  seal.addEventListener('click',function(){
+    hint.textContent=lines[n++%lines.length];
+    if(reduce)return;
+    for(var i=0;i<24;i++){
+      var e=document.createElement('span');
+      e.className='rain';
+      e.textContent=icons[Math.floor(Math.random()*icons.length)];
+      e.style.left=Math.random()*100+'vw';
+      e.style.animationDuration=(2+Math.random()*2.5)+'s';
+      e.style.animationDelay=(Math.random()*.6)+'s';
+      document.body.appendChild(e);
+      setTimeout(function(el){el.remove()},5500,e);
+    }
+  });
+})();
+</script>
+</body>
+</html>
