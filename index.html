@@ -98,6 +98,25 @@ h1{font-family:"Fraunces",Georgia,serif;font-weight:800;margin:0;
   animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(115vh) rotate(360deg);opacity:.9}}
 
+/* floating music button */
+.music{
+  position:fixed;right:18px;bottom:18px;z-index:20;display:flex;align-items:center;gap:10px;
+  padding:12px 20px 12px 14px;border:0;border-radius:999px;cursor:pointer;
+  font-family:"Nunito",system-ui,sans-serif;font-weight:700;font-size:16px;color:var(--night);
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  box-shadow:0 0 0 3px var(--paper),0 8px 22px #0007;
+  animation:bob 2.2s ease-in-out infinite;
+}
+.music .ico{font-size:26px;line-height:1}
+.music:hover{transform:scale(1.06)}
+.music:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.music.playing{animation:none;background:linear-gradient(135deg,#ffc2da,var(--pink))}
+.music.playing .ico{display:inline-block;animation:spin 3s linear infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:520px){.music .lbl{display:none}.music{padding:14px}.music .ico{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.music,.music.playing .ico{animation:none}}
+
 @media (max-width:520px){.frame{padding:44px 18px 26px}.cat{width:170px;margin-bottom:-28px}}
 @media (prefers-reduced-motion:reduce){.tail,.blink{animation:none}.seal{transition:none}}
 </style>
@@ -159,8 +178,30 @@ h1{font-family:"Fraunces",Georgia,serif;font-weight:800;margin:0;
   <p class="hint" id="hint">Happy Birthday, Maliha! Press the gold seal. 🐱</p>
 </main>
 
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<button class="music" id="music" type="button" aria-label="Play birthday song">
+  <span class="ico" id="musicIco">🎵</span><span class="lbl" id="musicLbl">Play song</span>
+</button>
+
 <script>
 (function(){
+  var song=document.getElementById('song'),mb=document.getElementById('music'),
+      ico=document.getElementById('musicIco'),lbl=document.getElementById('musicLbl');
+  function setState(on){
+    mb.classList.toggle('playing',on);
+    ico.textContent=on?'⏸️':'🎵';
+    lbl.textContent=on?'Pause song':'Play song';
+    mb.setAttribute('aria-label',on?'Pause birthday song':'Play birthday song');
+  }
+  mb.addEventListener('click',function(){
+    if(song.paused){
+      var p=song.play();
+      if(p&&p.catch)p.catch(function(){lbl.textContent='song.mp3 not found';});
+    }else{song.pause();}
+  });
+  song.addEventListener('play',function(){setState(true)});
+  song.addEventListener('pause',function(){setState(false)});
+
   var seal=document.getElementById('seal'),hint=document.getElementById('hint');
   var lines=["Meow! Seal of approval stamped. 🐱","Purrrrr... The Council is very pleased. 😻","Wishing you the happiest birthday ever, Maliha! 🎂","Treats for everyone! 🐟","You are officially the cat's meow. 💜"];
   var n=0;
